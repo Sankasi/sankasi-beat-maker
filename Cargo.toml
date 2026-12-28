@@ -13,7 +13,7 @@ rust-version = "1.95"
 repository = "https://github.com/Sankasi/sankasi-beat-maker"
 
 [workspace.dependencies]
-craft-mime = { path = "third_party/craft-libs/crates/mime", version = "0.1.0" }
+craft-mime = { path = "third_party/craft-libs-5383656fa/crates/mime", version = "0.1.0" }
 # internal (layer order: dsp < project < audio, audiofile < engine < automation, plugins < ui-egui)
 loopcraft-dsp = { path = "crates/dsp" }
 loopcraft-midi = { path = "crates/midi" }
@@ -27,17 +27,17 @@ loopcraft-ui-egui = { path = "crates/ui-egui" }
 
 # Shared Crafting Apps libraries (craftrules standards/shared-libraries.md). One pinned rev, bumped
 # deliberately alongside the egui and winit pins declared by the framework.
-craft = { path = "third_party/craft-libs/crates/craft", features = ["ui-app", "quit", "window"] }
-craft-update = { path = "third_party/craft-libs/crates/update" }
-craft-mcp = { path = "third_party/craft-libs/crates/mcp" }
-craft-automation = { path = "third_party/craft-libs/crates/automation" }
-craft-atomic = { path = "third_party/craft-libs/crates/atomic" }
-craft-fonts-build = { path = "third_party/craft-libs/crates/fonts-build" }
-craft-midi = { path = "third_party/craft-libs/crates/midi", version = "0.1.0" }
-craft-nightly = { path = "third_party/craft-libs/crates/nightly" }
-craft-audio = { path = "third_party/craft-libs/crates/audio", features = ["decode", "pcm-encode", "flac-encode", "mp3-encode"] }
-craft-sf2 = { path = "third_party/craft-libs/crates/sf2" }
-craft-zip = { path = "third_party/craft-libs/crates/zip" }
+craft = { path = "third_party/craft-libs-5383656fa/crates/craft", features = ["ui-app", "quit", "window"] }
+craft-update = { path = "third_party/craft-libs-5383656fa/crates/update" }
+craft-mcp = { path = "third_party/craft-libs-5383656fa/crates/mcp" }
+craft-automation = { path = "third_party/craft-libs-5383656fa/crates/automation" }
+craft-atomic = { path = "third_party/craft-libs-5383656fa/crates/atomic" }
+craft-fonts-build = { path = "third_party/craft-libs-5383656fa/crates/fonts-build" }
+craft-midi = { path = "third_party/craft-libs-5383656fa/crates/midi", version = "0.1.0" }
+craft-nightly = { path = "third_party/craft-libs-5383656fa/crates/nightly" }
+craft-audio = { path = "third_party/craft-libs-5383656fa/crates/audio", features = ["decode", "pcm-encode", "flac-encode", "mp3-encode"] }
+craft-sf2 = { path = "third_party/craft-libs-5383656fa/crates/sf2" }
+craft-zip = { path = "third_party/craft-libs-5383656fa/crates/zip" }
 
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -89,11 +89,11 @@ lto = "thin"
 codegen-units = 1
 
 [patch.crates-io]
-hayro-syntax = { path = "third_party/craft-libs/vendor/hayro-syntax" }
-hayro-jbig2 = { path = "third_party/craft-libs/vendor/hayro-jbig2" }
-linesweeper = { path = "third_party/craft-libs/vendor/linesweeper" }
-skrifa = { path = "third_party/craft-libs/vendor/skrifa" }
-kurbo = { path = "third_party/craft-libs/vendor/kurbo" }
+hayro-syntax = { path = "third_party/craft-libs-5383656fa/vendor/hayro-syntax" }
+hayro-jbig2 = { path = "third_party/craft-libs-5383656fa/vendor/hayro-jbig2" }
+linesweeper = { path = "third_party/craft-libs-5383656fa/vendor/linesweeper" }
+skrifa = { path = "third_party/craft-libs-5383656fa/vendor/skrifa" }
+kurbo = { path = "third_party/craft-libs-5383656fa/vendor/kurbo" }
 ecolor = { path = "third_party/egui/crates/ecolor" }
 emath = { path = "third_party/egui/crates/emath" }
 epaint = { path = "third_party/egui/crates/epaint" }
