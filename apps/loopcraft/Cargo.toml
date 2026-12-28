@@ -1,0 +1,46 @@
+[package]
+name = "loopcraft"
+description = "LoopCraft desktop app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# `automation`: the control channel's flags, token and server (`craft::automation::{args, server}`).
+# `dialogs`: the platform file service the app's host picks files through.
+craft = { workspace = true, features = ["automation", "dialogs"] }
+loopcraft-dsp = { workspace = true }
+loopcraft-engine = { workspace = true }
+loopcraft-midi = { workspace = true }
+loopcraft-project = { workspace = true }
+loopcraft-audio = { workspace = true }
+loopcraft-audiofile = { workspace = true }
+loopcraft-ui-egui = { workspace = true }
+loopcraft-plugins = { workspace = true }
+# Nightly-v1 startup protocol and profile isolation fencing.
+craft-nightly = { workspace = true }
+egui = { workspace = true }
+# `links`: Help-menu links open in the system browser. `accesskit`: screen readers are told of
+# every control (UI Automation, NSAccessibility, AT-SPI); the tree is built only while one listens.
+# `clipboard`: copy and paste reach other apps (without it egui-winit keeps a clipboard of its own).
+eframe = { workspace = true, features = ["accesskit", "clipboard", "default_fonts", "wgpu", "links", "wayland", "x11"] }
+serde_json = { workspace = true }
+cpal = { workspace = true }
+# The app window's handle, which plugin editor windows belong to.
+raw-window-handle = "0.6"
+log = { workspace = true }
+
+# MIDI ports. The library has no FreeBSD backend, so that build goes without them.
+[target.'cfg(not(target_os = "freebsd"))'.dependencies]
+midir = { workspace = true }
+
+[build-dependencies]
+# Icon + VERSIONINFO for loopcraft.exe; build.rs only uses it when targeting Windows.
+winresource = "0.1"
+
+# GhostBSD ships a PulseAudio server.
+[target.'cfg(target_os = "freebsd")'.dependencies]
+cpal = { workspace = true, features = ["pulseaudio"] }

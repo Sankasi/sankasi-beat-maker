@@ -1,0 +1,119 @@
+[workspace]
+exclude = ["third_party"]
+resolver = "3"
+members = ["crates/*", "apps/*", "xtask"]
+# Not apps/loopcraft-web: it is built for wasm32 with trunk (docs/web.md).
+default-members = ["crates/*", "apps/loopcraft", "apps/loopcraft-cli", "xtask"]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-beat-maker"
+
+[workspace.dependencies]
+craft-mime = { path = "third_party/craft-libs/crates/mime", version = "0.1.0" }
+# internal (layer order: dsp < project < audio, audiofile < engine < automation, plugins < ui-egui)
+loopcraft-dsp = { path = "crates/dsp" }
+loopcraft-midi = { path = "crates/midi" }
+loopcraft-project = { path = "crates/project" }
+loopcraft-audio = { path = "crates/audio" }
+loopcraft-audiofile = { path = "crates/audiofile" }
+loopcraft-engine = { path = "crates/engine" }
+loopcraft-automation = { path = "crates/automation" }
+loopcraft-plugins = { path = "crates/plugins" }
+loopcraft-ui-egui = { path = "crates/ui-egui" }
+
+# Shared Crafting Apps libraries (craftrules standards/shared-libraries.md). One pinned rev, bumped
+# deliberately alongside the egui and winit pins declared by the framework.
+craft = { path = "third_party/craft-libs/crates/craft", features = ["ui-app", "quit", "window"] }
+craft-update = { path = "third_party/craft-libs/crates/update" }
+craft-mcp = { path = "third_party/craft-libs/crates/mcp" }
+craft-automation = { path = "third_party/craft-libs/crates/automation" }
+craft-atomic = { path = "third_party/craft-libs/crates/atomic" }
+craft-fonts-build = { path = "third_party/craft-libs/crates/fonts-build" }
+craft-midi = { path = "third_party/craft-libs/crates/midi", version = "0.1.0" }
+craft-nightly = { path = "third_party/craft-libs/crates/nightly" }
+craft-audio = { path = "third_party/craft-libs/crates/audio", features = ["decode", "pcm-encode", "flac-encode", "mp3-encode"] }
+craft-sf2 = { path = "third_party/craft-libs/crates/sf2" }
+craft-zip = { path = "third_party/craft-libs/crates/zip" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+# The command line of loopcraft-cli (RFC-0018); the generators are dev-dependencies, for the man pages and completions.
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+clap_mangen = "0.2"
+log = "0.4"
+# Safe clock calls for the fuzz tests' render budget (the render thread's CPU time, Linux); Apache-2.0 or MIT.
+rustix = { version = "1", features = ["time"] }
+# Pure-Rust decoders (MPL-2.0, used unmodified): WAV, AIFF, FLAC, MP3, Ogg Vorbis, AAC/M4A, ALAC, CAF, MKV.
+symphonia = { version = "0.5", features = ["all"] }
+
+egui = "0.37"
+eframe = { version = "0.37", default-features = false }
+egui_kittest = "0.37"
+cpal = { path = "third_party/cpal" }
+# MIDI input ports (MIT); the desktop app only.
+midir = "=0.11.2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+too_many_arguments = "allow"
+needless_range_loop = "allow"
+type_complexity = "allow"
+# DSP generators have a `next()` that is not an iterator (it never ends).
+should_implement_trait = "allow"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev]
+opt-level = 1
+
+# Audio hot loops: keep debug builds real-time.
+[profile.dev.package.loopcraft-dsp]
+opt-level = 3
+
+[profile.dev.package.loopcraft-audio]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[patch.crates-io]
+hayro-syntax = { path = "third_party/craft-libs/vendor/hayro-syntax" }
+hayro-jbig2 = { path = "third_party/craft-libs/vendor/hayro-jbig2" }
+linesweeper = { path = "third_party/craft-libs/vendor/linesweeper" }
+skrifa = { path = "third_party/craft-libs/vendor/skrifa" }
+kurbo = { path = "third_party/craft-libs/vendor/kurbo" }
+ecolor = { path = "third_party/egui/crates/ecolor" }
+emath = { path = "third_party/egui/crates/emath" }
+epaint = { path = "third_party/egui/crates/epaint" }
+epaint_default_fonts = { path = "third_party/egui/crates/epaint_default_fonts" }
+egui = { path = "third_party/egui/crates/egui" }
+egui-winit = { path = "third_party/egui/crates/egui-winit" }
+egui-wgpu = { path = "third_party/egui/crates/egui-wgpu" }
+egui_glow = { path = "third_party/egui/crates/egui_glow" }
+egui_kittest = { path = "third_party/egui/crates/egui_kittest" }
+eframe = { path = "third_party/egui/crates/eframe" }
+winit = { path = "third_party/winit" }
+# egui-winit at the egui rev above calls `with_tool_window`, which this winit rev adds. Move the two
+# pins together; craft::egui_fork::{WINIT_GIT, WINIT_REV} must equal this entry.
+
+[workspace.metadata.cl]
+# Include the native test targets alongside the desktop and UI feature contributors.
+selection = ["loopcraft", "loopcraft-audio", "loopcraft-audiofile", "loopcraft-automation", "loopcraft-cli", "loopcraft-dsp", "loopcraft-engine", "loopcraft-midi", "loopcraft-plugins", "loopcraft-project", "loopcraft-ui-egui", "loopcraft-web", "xtask"]
+tracked = ["egui", "eframe", "craft"]
+
+[workspace.metadata.cl.expected_features]
+egui = ["bytemuck", "default", "default_fonts"]
+eframe = ["accesskit", "clipboard", "default_fonts", "links", "wayland", "wgpu", "wgpu_no_default_features", "x11"]
+craft = ["keymap", "quit", "ui", "ui-app", "window"]

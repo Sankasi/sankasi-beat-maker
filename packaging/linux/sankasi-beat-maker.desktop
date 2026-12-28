@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Beat Maker
+GenericName=Music Workstation
+Comment=Make beats, patterns and songs
+Exec=sankasi-beat-maker %f
+TryExec=sankasi-beat-maker
+Icon=sankasi-beat-maker
+Terminal=false
+StartupNotify=true
+StartupWMClass=sankasi-beat-maker
+Categories=AudioVideo;Audio;Music;Sequencer;Midi;
+Keywords=music;beat;daw;sequencer;piano roll;synth;drums;mixer;midi;loop;
+MimeType=application/x-loopcraft;

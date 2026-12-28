@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "loopcraft": {
+      "command": "cargo",
+      "args": ["run", "--quiet", "--release", "-p", "loopcraft-cli", "--", "mcp", "--automation-read-root", ".", "--automation-write-root", ".", "--demo"]
+    },
+    "loopcraft-app": {
+      "command": "cargo",
+      "args": ["run", "--quiet", "--release", "-p", "loopcraft-cli", "--", "mcp", "--automation-read-root", ".", "--automation-write-root", ".", "--bridge", "9878"]
+    }
+  }
+}
