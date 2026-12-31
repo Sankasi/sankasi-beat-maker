@@ -133,8 +133,8 @@ mod tests {
         assert_eq!(spec.app_id, APP_ID);
         assert_eq!(spec.display_name, "Beat Maker");
         assert_eq!(spec.stable_dir_names, &["loopcraft", "Beat Maker"]);
-        assert_eq!(spec.stable_package_id, "ai.storyteller.loopcraft");
-        assert_eq!(spec.nightly_package_id, "ai.storyteller.loopcraft.nightly");
+        assert_eq!(spec.stable_package_id, "sankasi-beat-maker");
+        assert_eq!(spec.nightly_package_id, "sankasi-beat-maker.nightly");
         assert_eq!(spec.profile_root_env, None);
         assert_eq!(spec.forbidden_env_vars, &["LOOPCRAFT_CONFIG_DIR"]);
         assert_eq!(spec.portable_markers, &["portable.txt"]);
