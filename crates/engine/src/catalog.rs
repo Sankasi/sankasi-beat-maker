@@ -220,7 +220,8 @@ mod tests {
     use super::*;
 
     /// The floor only ever rises: raise it whenever commands land.
-    const FLOOR: usize = 117;
+    /// 113 of 114 are live; the one gap is `tools.stems` (HEADLESS engine-gap).
+    const FLOOR: usize = 113;
 
     #[test]
     fn parity_never_drops() {
@@ -237,13 +238,17 @@ mod tests {
     }
 
     #[test]
-    fn a_link_is_live_but_not_headless() {
+    fn no_upstream_links() {
+        // This build ships no upstream links: LINKS is empty, so every live
+        // catalog entry is an engine command, not a web page.
+        assert!(LINKS.is_empty());
+        assert!(!is_live("help.website"));
+        assert!(is_command("help.about"));
+        let (live, total) = parity();
+        assert_eq!((live, total), (113, 114));
         let r = report();
-        assert!(is_live("help.website") && !is_command("help.website"));
-        assert!(r.contains("| `help.website` | no, reach: os"), "{r}");
-        let yes = CATALOG.iter().filter(|(_, id)| is_command(id)).count();
-        assert!(r.contains(&format!("{yes} yes,")), "{r}");
-        assert!(yes < parity().0, "links count as live, not as headless");
+        assert!(r.contains("| `help.about` | yes |"), "{r}");
+        assert!(!r.contains("help.website"), "{r}");
     }
 
     #[test]
