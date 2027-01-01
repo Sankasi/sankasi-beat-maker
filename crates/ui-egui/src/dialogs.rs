@@ -10,6 +10,7 @@ use std::time::Duration;
 
 use craft::host::{PickRequest, Picked};
 use craft::ui::contract::{Bind, Props as _, Show as _};
+use craft::ui::contract::overlay::UnfocusedEscape;
 use craft::ui::dialog::{
     CloseAnswer, CloseScope, DialogId, DialogResult, DialogStack, HostedUnsavedChangesDialog, PromptChoice, RecoveredDocument, RecoveryAnswer, RecoveryDialog,
     StackDialog, StandardPrompt, UnsavedChangesDialog, dialog_id,
@@ -348,7 +349,7 @@ fn sync_about(app: &mut LoopcraftApp) {
         // Production's About is one page, one centred column: the name, the version, the blurb, the links one to a
         // line, the licence. It has no credits page (L-219).
         let about = HostedAbout::new(info, Credits::default()).layout(AboutLayout::Column).column(AboutColumn::Centred).pages(AboutPages::Single);
-        app.dialogs.open(about.modeless().action(diagnostics));
+        app.dialogs.open(about.modeless().unfocused_escape(UnfocusedEscape::Layer).action(diagnostics));
     } else if !app.session.view.about
         && open
         && let Some(id) = app.dialogs.open_dialogs().into_iter().find(|d| d.key.as_deref() == Some("help.about")).map(|d| d.id)

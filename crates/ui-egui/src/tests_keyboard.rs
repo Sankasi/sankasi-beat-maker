@@ -926,7 +926,8 @@ fn a_window_too_short_for_a_main_menu_still_reaches_its_last_entry() {
         let window = egui::Rect::from_min_size(egui::Pos2::ZERO, rig.size());
         tree.find_key(key).into_iter().any(|node| !tree.clipped(node) && tree.bounds_of(node).is_some_and(|rect| window.contains_rect(rect)))
     };
-    for (title, menu) in [("File", "menu.file"), ("View", "menu.view"), ("Tools", "menu.tools"), ("Help", "menu.help")] {
+    // Help is not in the list: with no upstream links it has only three rows, so it cannot overflow.
+    for (title, menu) in [("File", "menu.file"), ("View", "menu.view"), ("Tools", "menu.tools")] {
         let mut session = Session::default();
         session.view.browser = false;
         crate::rig::tiled(&mut session);

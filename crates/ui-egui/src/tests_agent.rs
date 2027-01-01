@@ -235,7 +235,7 @@ fn the_menus_the_pattern_picker_and_long_lists_are_reached_by_id() {
     assert!(rig.has("menu.file.export") && rig.has("menu.file.exportMidi"));
     rig.key("Escape");
     rig.click("menu.help");
-    assert!(rig.has("menu.help.about") && rig.has("menu.help.discord"));
+    assert!(rig.has("menu.help.about") && rig.has("menu.help.welcome"));
     rig.key("Escape");
     let channels = rig.app().session.project.channels.len();
     rig.click("menu.add");

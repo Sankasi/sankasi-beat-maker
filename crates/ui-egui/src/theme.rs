@@ -79,7 +79,9 @@ pub fn fonts<'a>(scripts: &'a dyn LanguageScripts) -> UiFonts<'a> {
     set_weight(&mut medium, 500);
     let mut fonts = UiFonts::new(scripts)
         .app_face("Roboto Condensed", egui::FontData::from_static(UI_FONT), &[FontRef::proportional(), FontRef::monospace()])
-        .app_face("Roboto Condensed Medium", medium, &[FontRef::named(SEMIBOLD)]);
+        .app_face("Roboto Condensed Medium", medium, &[FontRef::named(SEMIBOLD)])
+        // Hack covers the symbols Roboto Condensed lacks, such as the ⇧ of a macOS shortcut.
+        .egui_face("Hack", &[FontRef::proportional()]);
     if let Some(icons) = emoji_icon_font() {
         fonts = fonts.app_face("emoji-icon-font", icons, &[FontRef::proportional()]);
     }
