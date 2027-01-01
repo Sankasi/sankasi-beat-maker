@@ -169,7 +169,7 @@ pub(crate) fn show(app: &mut LoopcraftApp, ui: &mut Ui) {
                     Text::new(concat!("Version ", env!("CARGO_PKG_VERSION"))).shade(Shade::Muted).show(ui);
                 });
                 Grid::new(&GRID).fill_width().gap(Gap::Section).cells(CellAlign::Top).show(ui, |ui, _| {
-                    for (column, ((id, _share), entries), lead) in COLUMNS.into_iter().zip(&columns).zip(leads.iter_mut()).enumerate() {
+                    for (column, (((id, _share), entries), lead)) in COLUMNS.into_iter().zip(&columns).zip(leads.iter_mut()).enumerate() {
                         let title = match id {
                             "start" => words.start_title.as_str().to_owned(),
                             "recent" => words.recent_title.as_str().to_owned(),
