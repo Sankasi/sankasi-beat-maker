@@ -182,7 +182,7 @@ pub(crate) fn show(app: &mut LoopcraftApp, ui: &mut Ui) {
                             let source = keyed(&lines, |n| *n);
                             // The line the keys are on shows selected, as production's highlight did.
                             let selected = lead.map_or_else(Selection::default, Selection::single);
-                            let list = List::<usize>::new(title)
+                            let list = List::<usize>::new(title.clone())
                                 .id_salt(id)
                                 .select(SelectMode::Single)
                                 .selection(Bind::given(selected))
