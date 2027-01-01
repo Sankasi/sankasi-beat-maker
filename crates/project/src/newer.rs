@@ -109,7 +109,7 @@ fn stand_in(channel: &mut Value) -> Option<String> {
     kept["muted"] = Value::Bool(true);
     let name = Channel::deserialize(&kept).ok()?.name;
     *channel = kept;
-    Some(format!("the channel '{name}' plays an instrument this LoopCraft does not know: it is muted, with its notes, and a Sampler in its place"))
+    Some(format!("the channel '{name}' plays an instrument this Beat Maker does not know: it is muted, with its notes, and a Sampler in its place"))
 }
 
 impl LeftOut {
@@ -253,7 +253,7 @@ mod tests {
         });
         let mut opened = Project::from_json(&unknown).unwrap_or_else(|e| panic!("refused: {e}"));
         let warnings = opened.sanitise();
-        assert!(warnings.iter().any(|w| w.contains("newer LoopCraft")), "{warnings:?}");
+        assert!(warnings.iter().any(|w| w.contains("newer Beat Maker")), "{warnings:?}");
 
         assert_eq!(opened.channels.len(), p.channels.len(), "the channel of the unknown instrument stays");
         let kept = opened.channels.last().unwrap();
@@ -282,7 +282,7 @@ mod tests {
         let mut opened = Project::from_json(&serde_json::to_vec(&doc).unwrap()).unwrap_or_else(|e| panic!("refused: {e}"));
         assert!(opened.read_in_part.is_some(), "it says it was read in part");
         let warnings = opened.sanitise();
-        assert!(warnings.iter().any(|w| w.contains("newer LoopCraft")) && warnings.iter().any(|w| w.contains("muted")), "{warnings:?}");
+        assert!(warnings.iter().any(|w| w.contains("newer Beat Maker")) && warnings.iter().any(|w| w.contains("muted")), "{warnings:?}");
         assert!(opened.channels[0].muted && opened.mixer[1].effects.is_empty());
         assert_eq!(opened.patterns[0].notes, p.patterns[0].notes, "the notes on the channel stay");
         assert_eq!(opened.read_in_part, None, "said once");

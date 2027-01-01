@@ -369,7 +369,7 @@ fn list_made(dir: &Path, made: &[Made]) -> std::result::Result<(), String> {
 /// goes without. Saves and autosaves wait for it, so not for long: another LoopCraft may have been
 /// stopped while it held the lock.
 fn take_turn(dir: &Path) -> std::io::Result<std::fs::File> {
-    lock_in(dir, TURN, 25, "another LoopCraft is changing the list of backups")
+    lock_in(dir, TURN, 25, "another Beat Maker is changing the list of backups")
 }
 
 /// The lock on the file `name` in `dir`, waited for `tries` times 20 ms; a file system without locks
@@ -468,7 +468,7 @@ fn saving_lock(file: &Path) -> String {
 /// seconds. When another LoopCraft holds it all that time, the error is
 /// [`std::io::ErrorKind::TimedOut`].
 fn take_save_turn(file: &Path) -> std::io::Result<std::fs::File> {
-    lock_in(&own_saving_folder()?, &saving_lock(file), 150, "another LoopCraft is saving this project")
+    lock_in(&own_saving_folder()?, &saving_lock(file), 150, "another Beat Maker is saving this project")
 }
 
 /// Backups whose save is over though the list could not be changed to say so: the next change to the
@@ -748,7 +748,7 @@ pub(crate) fn write_project(path: &str, json: &[u8]) -> std::io::Result<Value> {
 fn write_project_with(fs: &Replacing, path: &str, json: &[u8]) -> std::io::Result<Value> {
     let file = Path::new(path);
     if is_list(file) {
-        return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "LoopCraft keeps its list of backups with this file"));
+        return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "Beat Maker keeps its list of backups with this file"));
     }
     // Held until the backups are settled, and taken before looking for the file: another save to the
     // same place, also a first one, comes before or after this one, never in between. While another
@@ -810,7 +810,7 @@ fn restore(s: &mut Session, p: &Value) -> Result<Value> {
     let name = name.ok_or_else(|| Error::BadParam("'name' (a backup's file name: see file.backups) is required".into()))?;
     let path = backup_folder().map(|dir| dir.join(name)).filter(|path| path.is_file()).ok_or_else(|| Error::NotFound(format!("backup '{name}'")))?;
     let bytes = crate::read_file(&path).map_err(|e| Error::Io(format!("{}: {e}", path.display())))?;
-    let project = Project::from_json(&bytes).map_err(|e| Error::Io(format!("{name} is not a LoopCraft project: {e}")))?;
+    let project = Project::from_json(&bytes).map_err(|e| Error::Io(format!("{name} is not a Beat Maker project: {e}")))?;
     let warnings = s.replace_project(project, None);
     // Untitled and unsaved: saving asks where to, so it cannot silently replace the file it is a copy of.
     s.dirty = true;
@@ -1468,7 +1468,7 @@ pub(crate) mod tests {
         let held = std::fs::File::options().write(true).open(folder.join(TURN)).unwrap();
         held.lock().unwrap();
         let refused = make_backup(path, None, |part| std::fs::write(part, "refused"));
-        assert!(refused.is_err_and(|e| e.contains("another LoopCraft")) && mine().is_empty());
+        assert!(refused.is_err_and(|e| e.contains("another Beat Maker")) && mine().is_empty());
         // Someone's file, saved over the backup meanwhile, stays.
         std::thread::scope(|scope| {
             scope.spawn(|| {

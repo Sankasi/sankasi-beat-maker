@@ -381,7 +381,7 @@ fn watch(fd: i32, flags: clap_posix_fd_flags, on: bool) {
     }
 }
 
-static HOST_NAME: &CStr = c"LoopCraft";
+static HOST_NAME: &CStr = c"Beat Maker";
 static HOST_VENDOR: &CStr = c"Sankasi";
 static HOST_URL: &CStr = c"https://sankasi.com";
 static HOST_VERSION: &CStr = c"0.1";

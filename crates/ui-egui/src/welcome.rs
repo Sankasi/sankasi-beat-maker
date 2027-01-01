@@ -27,12 +27,14 @@ use egui::Ui;
 use loopcraft_engine::{LINKS, prefs, songs, templates};
 use serde_json::{Value, json};
 
+use crate::words::WelcomeWords;
 use crate::{LoopcraftApp, widgets};
 
-/// The columns: the id their lines go under, their title and their share of the width.
-const COLUMNS: [(&str, &str, f32); 3] = [("start", "START", 0.26), ("recent", "RECENT", 0.36), ("learn", "DEMO SONGS", 0.38)];
+/// The columns: the id their lines go under and their share of the width.
+/// Their titles come from [`WelcomeWords`], so a translation can rename them.
+const COLUMNS: [(&str, f32); 3] = [("start", 0.26), ("recent", 0.36), ("learn", 0.38)];
 /// The columns' widths, from their shares in [`COLUMNS`].
-static GRID: [ColumnWidth; 3] = [ColumnWidth::fill(COLUMNS[0].2), ColumnWidth::fill(COLUMNS[1].2), ColumnWidth::fill(COLUMNS[2].2)];
+static GRID: [ColumnWidth; 3] = [ColumnWidth::fill(COLUMNS[0].1), ColumnWidth::fill(COLUMNS[1].1), ColumnWidth::fill(COLUMNS[2].1)];
 /// The heading row: the name at the start of the window, the version at its end.
 static HEAD: [ColumnWidth; 2] = [ColumnWidth::fill(1.0), ColumnWidth::Content];
 /// The links of the Learn column, by their id in [`LINKS`]: the manual, the community, the website.
@@ -60,16 +62,16 @@ fn entry(name: impl Into<Cow<'static, str>>, detail: impl Into<Cow<'static, str>
     Entry { name: name.into(), detail: detail.into(), tall: false, dim: false, go }
 }
 
-fn columns() -> [Vec<Entry>; 3] {
-    let mut start = vec![entry("New empty project", "", Go::Run("file.new", json!({})))];
+fn columns(words: &WelcomeWords) -> [Vec<Entry>; 3] {
+    let mut start = vec![entry(words.new_empty_project.as_str().to_owned(), "", Go::Run("file.new", json!({})))];
     start.extend(templates::TEMPLATES.iter().map(|template| entry(template.title, "", Go::Run("file.newFromTemplate", json!({"template": template.id})))));
-    start.push(entry("Open…", "", Go::Run("file.open", json!({}))));
+    start.push(entry(words.open.as_str().to_owned(), "", Go::Run("file.open", json!({}))));
 
     let recent = prefs::recent_projects().into_iter().enumerate().map(|(n, path)| {
         let (file, there) = (std::path::Path::new(&path), std::path::Path::new(&path).is_file());
         let name = file.file_stem().map_or_else(|| path.clone(), |name| name.to_string_lossy().into_owned());
         let folder = file.parent().map_or_else(String::new, |folder| folder.to_string_lossy().into_owned());
-        Entry { dim: !there, ..entry(name, if there { folder } else { "no longer there".into() }, Go::Recent(n, there)) }
+        Entry { dim: !there, ..entry(name, if there { folder } else { words.no_longer_there.as_str().to_owned() }, Go::Recent(n, there)) }
     });
 
     let demos = songs::DEMOS.iter().map(|demo| Entry { tall: true, ..entry(demo.title, demo.about, Go::Run("file.openDemo", json!({"name": demo.id}))) });
@@ -122,7 +124,8 @@ pub(crate) fn show(app: &mut LoopcraftApp, ui: &mut Ui) {
         return;
     }
     let mut leads = app.welcome_leads;
-    let columns = columns();
+    let words = Env::of(ui).words::<WelcomeWords>();
+    let columns = columns(&words);
     let chosen: Cell<Option<(usize, usize)>> = Cell::new(None);
     let shows_on_start = prefs::welcome(false);
     let switched: Cell<Option<bool>> = Cell::new(None);
@@ -141,8 +144,8 @@ pub(crate) fn show(app: &mut LoopcraftApp, ui: &mut Ui) {
             // Production's box at the footer's start, not a switch.
             widgets::fine().show(ui, |ui, _| {
                 Checkbox::new(Bind::bound(&mut on))
-                    .label("Show welcome on start")
-                    .tooltip("Show this window when Beat Maker starts without a project")
+                    .label(words.show_on_start.as_str().to_owned())
+                    .tooltip(words.show_on_start_hint.as_str().to_owned())
                     .automation_key("welcome.onStart")
                     .show(ui);
             });
@@ -166,9 +169,14 @@ pub(crate) fn show(app: &mut LoopcraftApp, ui: &mut Ui) {
                     Text::new(concat!("Version ", env!("CARGO_PKG_VERSION"))).shade(Shade::Muted).show(ui);
                 });
                 Grid::new(&GRID).fill_width().gap(Gap::Section).cells(CellAlign::Top).show(ui, |ui, _| {
-                    for (column, (((id, title, _), entries), lead)) in COLUMNS.into_iter().zip(&columns).zip(leads.iter_mut()).enumerate() {
+                    for (column, ((id, _share), entries), lead) in COLUMNS.into_iter().zip(&columns).zip(leads.iter_mut()).enumerate() {
+                        let title = match id {
+                            "start" => words.start_title.as_str().to_owned(),
+                            "recent" => words.recent_title.as_str().to_owned(),
+                            _ => words.demos_title.as_str().to_owned(),
+                        };
                         Stack::new().fill_width().id_salt(id).show(ui, |ui, _| {
-                            Text::new(title).role(TypeRole::SectionCaption).shade(Shade::Muted).show(ui);
+                            Text::new(title.clone()).role(TypeRole::SectionCaption).shade(Shade::Muted).show(ui);
                             // Rows are keyed by their place in the column, so `welcome.<id>.<n>` names the n-th line.
                             let lines: Vec<usize> = (0..entries.len()).collect();
                             let source = keyed(&lines, |n| *n);
@@ -179,7 +187,7 @@ pub(crate) fn show(app: &mut LoopcraftApp, ui: &mut Ui) {
                                 .select(SelectMode::Single)
                                 .selection(Bind::given(selected))
                                 .activate(ActivateOn::Click)
-                                .empty("Nothing opened or saved yet")
+                                .empty(words.empty.as_str().to_owned())
                                 .keyboard_lead(Bind::bound(lead));
                             let reveal =
                                 revealing.as_deref().and_then(|key| key.strip_prefix("welcome.")?.strip_prefix(id)?.strip_prefix('.')?.parse::<usize>().ok());

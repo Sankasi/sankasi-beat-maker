@@ -5,6 +5,7 @@
 use std::collections::{BTreeMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 
+use craft_atomic::atomic_write;
 use loopcraft_project::PluginKind;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -126,7 +127,7 @@ fn edit(change: impl FnOnce(&mut Library)) -> Result<()> {
         if let Some(dir) = path.parent() {
             std::fs::create_dir_all(dir).map_err(io)?;
         }
-        std::fs::write(&path, serde_json::to_vec_pretty(&next).map_err(|e| Error::Io(e.to_string()))?).map_err(io)?;
+        atomic_write(&path, &serde_json::to_vec_pretty(&next).map_err(|e| Error::Io(e.to_string()))?).map_err(io)?;
         *library = next;
         Ok(())
     })

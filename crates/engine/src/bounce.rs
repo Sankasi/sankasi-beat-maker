@@ -3,6 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
+use craft_atomic::atomic_write;
 use loopcraft_audio::PlayMode;
 use loopcraft_audiofile::{WavFormat, encode_wav};
 use loopcraft_project::{Clip, ClipSource, Insert, Pattern, Project};
@@ -246,7 +247,7 @@ fn render_pattern(s: &mut Session, p: &Value, id: &'static str, replace: bool, m
         }
     }
     // Written last: a render that is turned away leaves no file behind.
-    std::fs::write(&file, wav).map_err(|e| io(&file, e))?;
+    atomic_write(&file, &wav).map_err(|e| io(&file, e))?;
     Ok(json!({"path": path, "channel": placed["channel"], "replaced": replaced}))
 }
 
@@ -637,7 +638,7 @@ fn save_template(s: &mut Session, p: &Value) -> Result<Value> {
     // open project is not edited (no undo step, no unsaved work).
     let mut project = (*s.project).clone();
     s.with_renderer(|r| r.hosts()).store(&mut project);
-    std::fs::write(&file, serde_json::to_vec_pretty(&project).map_err(|e| Error::Io(e.to_string()))?).map_err(io)?;
+    atomic_write(&file, &serde_json::to_vec_pretty(&project).map_err(|e| Error::Io(e.to_string()))?).map_err(io)?;
     Ok(json!({"template": name}))
 }
 
@@ -1145,7 +1146,7 @@ mod tests {
             }
             for own in [false, true] {
                 let out = Session::default().execute("file.newFromTemplate", &json!({"template": name, "own": own})).unwrap();
-                assert_eq!((out.is_null(), out["warnings"].to_string().contains("newer LoopCraft")), (!newer, newer), "own: {own}, {out}");
+                assert_eq!((out.is_null(), out["warnings"].to_string().contains("newer Beat Maker")), (!newer, newer), "own: {own}, {out}");
             }
         }
 

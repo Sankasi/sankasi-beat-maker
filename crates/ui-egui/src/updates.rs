@@ -6,7 +6,7 @@ use craft::update::updater::{Action, Status, Updater, download_action};
 use craft::update::{App, self_update};
 
 /// The app as the updater and the launcher know it.
-pub const APP: App = App::new("loopcraft", "Beat Maker", "Music production", "storytold/loopcraft");
+pub const APP: App = App::new("loopcraft", "Beat Maker", "Music production", "Sankasi/sankasi-beat-maker");
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// The app's update flow: the framework updater, and whether its check dialog is due.

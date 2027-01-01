@@ -151,7 +151,7 @@ pub(crate) fn mark(s: &mut Session, n: &Value, p: &Value) -> Result<Value> {
 
 fn rescan(s: &mut Session, _: &Value) -> Result<Value> {
     if !start_scan(s.prefs().workspace.plugin_folders) {
-        return Err(Error::BadParam("this build of LoopCraft does not look for installed plugins".into()));
+        return Err(Error::BadParam("this build of Beat Maker does not look for installed plugins".into()));
     }
     Ok(scan_state())
 }

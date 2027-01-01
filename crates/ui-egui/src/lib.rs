@@ -90,6 +90,7 @@ pub mod theme;
 mod toolbar;
 mod welcome;
 mod widgets;
+mod words;
 mod sankasi_menu;
 mod workspace;
 

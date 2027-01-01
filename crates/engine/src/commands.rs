@@ -550,7 +550,7 @@ fn file_open(s: &mut Session, p: &Value) -> Result<Value> {
         return crate::package::open_zip(s, p, crate::package::MAX_PACKAGE_BYTES);
     }
     let bytes = crate::read_file(path).map_err(|e| Error::Io(format!("{path}: {e}")))?;
-    let project = Project::from_json(&bytes).map_err(|e| Error::Io(format!("{path} is not a LoopCraft project: {e}")))?;
+    let project = Project::from_json(&bytes).map_err(|e| Error::Io(format!("{path} is not a Beat Maker project: {e}")))?;
     // Saving over a newer file would lose what this version left out of it: it opens untitled, so
     // a save asks where to.
     let newer = project.version > loopcraft_project::VERSION || project.read_in_part.is_some();
@@ -1920,7 +1920,7 @@ mod tests {
             let out = opened.execute("file.open", &json!({"path": path}));
             std::fs::remove_dir_all(&dir).unwrap();
             let out = out.unwrap_or_else(|e| panic!("format {version}: the whole project is refused: {e}"));
-            assert!(out["warnings"].to_string().contains("newer LoopCraft"), "{out}");
+            assert!(out["warnings"].to_string().contains("newer Beat Maker"), "{out}");
             assert!(!opened.project.patterns[0].notes.is_empty(), "{out}");
             assert_eq!(opened.project.patterns[0].notes, s.project.patterns[0].notes, "the notes the user wrote are there");
             assert_eq!(opened.project.channels.len(), s.project.channels.len(), "their channel stays");

@@ -15,6 +15,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
+use craft_atomic::atomic_write;
 use loopcraft_audio::FxRender;
 use loopcraft_audiofile::{WavFormat, encode_wav};
 use loopcraft_dsp::AudioBuffer;
@@ -320,11 +321,9 @@ impl BatchJob {
         let stem = file.file_stem().and_then(|s| s.to_str()).filter(|s| !s.is_empty()).unwrap_or("audio");
         let name = |n: usize| self.out.join(if n == 1 { format!("{stem}.wav") } else { format!("{stem} {n}.wav") });
         let path = (1..=999).map(name).find(|path| !path.exists()).ok_or("no free file name in the output folder")?;
-        if let Err(e) = std::fs::write(&path, encode_wav(&audio, WavFormat::Pcm24)) {
-            // A full disk leaves no half-written file behind.
-            let _ = std::fs::remove_file(&path);
-            return Err(e.to_string());
-        }
+        // Written beside the file and renamed over it: a full disk or a crash
+        // leaves no half-written file behind.
+        atomic_write(&path, &encode_wav(&audio, WavFormat::Pcm24)).map_err(|e| e.to_string())?;
         Ok(path.to_string_lossy().into_owned())
     }
 }

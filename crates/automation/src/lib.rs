@@ -121,7 +121,7 @@ fn tools() -> Vec<Tool> {
         Tool {
             name: "execute",
             method: "engine.execute",
-            description: "Run a LoopCraft command by id (see the `commands` tool for ids and parameters). Everything the menus, toolbar and editors do is a command: transport, channels, steps, notes, patterns, playlist clips, mixer, effects, files, export. Indexes left out of `params` fall back to the current selection.",
+            description: "Run a Beat Maker command by id (see the `commands` tool for ids and parameters). Everything the menus, toolbar and editors do is a command: transport, channels, steps, notes, patterns, playlist clips, mixer, effects, files, export. Indexes left out of `params` fall back to the current selection.",
             properties: r#""command": {"type": "string", "description": "Command id, e.g. channel.step"}, "params": {"type": "object", "description": "Command parameters"}"#,
             required: &["command"],
         },
@@ -142,7 +142,7 @@ fn tools() -> Vec<Tool> {
         Tool {
             name: "run_script",
             method: "script.run",
-            description: "Run a LoopCraft script: a command a line (`channel.step {\"step\": 4}`), `#` comments, `$name = <json>` variables used as `${name}`, `$result` (the last answer; `${result/clip}` by JSON pointer), `repeat N { … }` counting `${i}` from 0, and `stop if $result/x == <json>`. It runs whole or not at all and answers each line's result. Edits normally form one undo step. They keep their individual history entries with `# undo: each`, when the script opens a project or saves it under another name, or when `edit.undo`, `edit.redo` or `edit.step` moves through history. `script.check` (through execute) checks one without running it.",
+            description: "Run a Beat Maker script: a command a line (`channel.step {\"step\": 4}`), `#` comments, `$name = <json>` variables used as `${name}`, `$result` (the last answer; `${result/clip}` by JSON pointer), `repeat N { … }` counting `${i}` from 0, and `stop if $result/x == <json>`. It runs whole or not at all and answers each line's result. Edits normally form one undo step. They keep their individual history entries with `# undo: each`, when the script opens a project or saves it under another name, or when `edit.undo`, `edit.redo` or `edit.step` moves through history. `script.check` (through execute) checks one without running it.",
             properties: r#""text": {"type": "string", "description": "The script"}, "path": {"type": "string", "description": "A .loopscript file instead"}, "name": {"type": "string", "description": "One of the user's scripts instead (script.list)"}"#,
             required: &[],
         },
@@ -246,7 +246,7 @@ pub fn handle_message(backend: &mut dyn Backend, message: &Value) -> Option<Valu
             "protocolVersion": params["protocolVersion"].as_str().unwrap_or("2025-06-18"),
             "capabilities": {"tools": {}},
             "serverInfo": {"name": "loopcraft", "version": env!("CARGO_PKG_VERSION")},
-            "instructions": "LoopCraft is a pattern-based music workstation. Use `commands` to learn the command set, `execute` to make music, `inspect` to check the result, and file.export to render audio.",
+            "instructions": "Beat Maker is a pattern-based music workstation. Use `commands` to learn the command set, `execute` to make music, `inspect` to check the result, and file.export to render audio.",
         }),
         "ping" => json!({}),
         "tools/list" => json!({"tools": tool_list()}),

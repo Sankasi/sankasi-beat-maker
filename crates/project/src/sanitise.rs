@@ -273,11 +273,11 @@ impl Project {
         let in_part = self.read_in_part.take();
         let newer = (self.version > VERSION || in_part.is_some()).then(|| match self.version > VERSION {
             true => format!(
-                "the file was written by a newer LoopCraft (format {}, this one writes {VERSION}): what this one does not know was left out",
+                "the file was written by a newer Beat Maker (format {}, this one writes {VERSION}): what this one does not know was left out",
                 self.version
             ),
             // A later build added an instrument, effect or other kind without a new format number.
-            false => "the file was written by a newer LoopCraft: what this one does not know was left out".to_string(),
+            false => "the file was written by a newer Beat Maker: what this one does not know was left out".to_string(),
         });
         if self.version < 2 {
             // Format 1 named a send by its place among its track's sends: before any send is
@@ -455,7 +455,7 @@ mod tests {
         let mut old: Project = serde_json::from_str(r#"{"tempo": 90, "channels": [{"name": "X"}]}"#).unwrap();
         assert_eq!((old.version, old.sanitise(), old.version), (0, Vec::new(), VERSION));
         let mut newer = Project { version: VERSION + 1, ..Project::default() };
-        assert!(newer.sanitise()[0].contains("newer LoopCraft") && newer.version == VERSION);
+        assert!(newer.sanitise()[0].contains("newer Beat Maker") && newer.version == VERSION);
     }
 
     #[test]

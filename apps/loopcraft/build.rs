@@ -81,7 +81,7 @@ fn main() {
         .set("ProductName", if nightly { "Beat Maker Nightly" } else { "Beat Maker" })
         .set("FileDescription", if nightly { "Beat Maker Nightly music workstation" } else { "Beat Maker music workstation" })
         .set("CompanyName", "Learning Machines LLC")
-        .set("LegalCopyright", "Copyright (c) 2026 ArtCraft Team and the LoopCraft contributors. MIT OR Apache-2.0.")
+        .set("LegalCopyright", "Copyright (c) 2026 ArtCraft Team and the Beat Maker contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "loopcraft.exe")
         .set("InternalName", "loopcraft");
     if nightly {

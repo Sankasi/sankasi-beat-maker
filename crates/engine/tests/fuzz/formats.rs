@@ -315,10 +315,10 @@ const HOSTILE: &[(&str, &str, Result<&[&str], ()>)] = &[
         "an instrument of a later version in a file of one",
         r#"{"version": 999, "channels": [{"id": 1, "plugin": {"kind": "quantum-harp"}}, {"id": 2}],
             "clips": [{"track": 0, "start": 0, "len": 96, "source": {"type": "audio", "channel": 1}}]}"#,
-        Ok(&["newer LoopCraft", "opens untitled"]),
+        Ok(&["newer Beat Maker", "opens untitled"]),
     ),
     ("a file from before versions", r#"{"tempo": 90, "channels": [{"id": 1, "name": "Old"}]}"#, Ok(&[])),
-    ("a later version", r#"{"version": 999, "tempo": 100, "holograms": [{"depth": 3}], "channels": [{"id": 1, "aura": "blue"}]}"#, Ok(&["newer LoopCraft"])),
+    ("a later version", r#"{"version": 999, "tempo": 100, "holograms": [{"depth": 3}], "channels": [{"id": 1, "aura": "blue"}]}"#, Ok(&["newer Beat Maker"])),
     (
         "numbers out of every range",
         r#"{"tempo": 1e39, "swing": -5, "beats_per_bar": 0, "beat_unit": 3, "patterns": [],

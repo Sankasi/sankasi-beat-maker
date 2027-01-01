@@ -302,7 +302,7 @@ impl IHostApplicationTrait for Host {
         // SAFETY: the plugin hands room for 128 UTF-16 units.
         let Some(name) = (unsafe { name.as_mut() }) else { return kInvalidArgument };
         name.fill(0);
-        for (slot, unit) in name.iter_mut().zip("LoopCraft".encode_utf16()) {
+        for (slot, unit) in name.iter_mut().zip("Beat Maker".encode_utf16()) {
             *slot = unit;
         }
         kResultOk

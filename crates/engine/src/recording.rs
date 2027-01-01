@@ -225,7 +225,7 @@ impl TakeFile {
         if wanted < interleaved.len() {
             self.out = None;
             self.trouble.get_or_insert_with(|| {
-                format!("the take reached {} minutes, the longest LoopCraft keeps: what came after was not recorded", (self.longest / 60.0) as u64)
+                format!("the take reached {} minutes, the longest Beat Maker keeps: what came after was not recorded", (self.longest / 60.0) as u64)
             });
         }
     }
